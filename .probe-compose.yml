@@ -107,10 +107,10 @@ services:
       # variável presente e vazia chega como "" e o `int` do DiditConfig estoura
       # (NumberFormatException no boot) — foi o que derrubou a produção em 2026-12-01.
       # Por isso o limite só entra quando tiver valor; vazio cai no padrão (25).
-      DIDIT_MONTHLY_VERIFICATION_LIMIT: "${PROD_DIDIT_MONTHLY_VERIFICATION_LIMIT:-25}"
+      DIDIT_MONTHLY_VERIFICATION_LIMIT: "${PROD_DIDIT_MONTHLY_VERIFICATION_LIMIT:-2500}"
       # Mesma regra para o orçamento (vazio estoura o BigDecimal no boot): a conta do teto
       # é a contagem × preço, e sem orçamento junto o teto de 2.500 não teria efeito.
-      DIDIT_MONTHLY_BUDGET_USD: "${PROD_DIDIT_MONTHLY_BUDGET_USD:-10.00}"
+      DIDIT_MONTHLY_BUDGET_USD: "${PROD_DIDIT_MONTHLY_BUDGET_USD:-850.00}"
       # Recarga automática continua proibida em produção: cobrança inesperada trava a
       # integração (IDENTITY_BILLING_LOCKED). Não expor variável para ligar por engano.
       DIDIT_AUTO_TOPUP: "false"
